@@ -14,7 +14,9 @@ import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
+@SpringBootTest(
+        webEnvironment = SpringBootTest.WebEnvironment.NONE,
+        properties = "app.dynamodb.endpoint=http://localhost:18001")
 @ActiveProfiles("local")
 class DynamoDbLocalDataInitializerTest {
 

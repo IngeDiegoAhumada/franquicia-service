@@ -72,15 +72,16 @@ public class DynamoDbLocalDataInitializer implements ApplicationRunner {
     public void run(ApplicationArguments args) throws IOException {
         List<SeedRow> rows = readRows();
 
-        rows.stream()
-                .filter(row -> row.type().equals("franquicia"))
-                .forEach(this::seedFranchise);
-        rows.stream()
-                .filter(row -> row.type().equals("sucursal"))
-                .forEach(this::seedBranch);
-        rows.stream()
-                .filter(row -> row.type().equals("producto"))
-                .forEach(this::seedProduct);
+        for (SeedRow row : rows) {
+            switch (row.type()) {
+                case "franquicia" -> seedFranchise(row);
+                case "sucursal" -> seedBranch(row);
+                case "producto" -> seedProduct(row);
+                default -> throw new IllegalStateException(
+                        "Tipo desconocido en data/local-seed.csv, línea "
+                                + row.lineNumber() + ": " + row.type());
+            }
+        }
 
         LOGGER.info("Datos locales cargados desde data/local-seed.csv");
     }
@@ -119,7 +120,7 @@ public class DynamoDbLocalDataInitializer implements ApplicationRunner {
                                 "se esperaban " + EXPECTED_HEADERS.size()
                                         + " columnas y se encontraron " + values.size());
                     }
-                    rows.add(new SeedRow(values));
+                    rows.add(new SeedRow(values, lineNumber));
                 } catch (IllegalArgumentException exception) {
                     throw new IllegalStateException(
                             "Fila inválida en data/local-seed.csv, línea " + lineNumber
@@ -238,7 +239,7 @@ public class DynamoDbLocalDataInitializer implements ApplicationRunner {
         return fields;
     }
 
-    private record SeedRow(List<String> values) {
+    private record SeedRow(List<String> values, int lineNumber) {
 
         private String type() {
             return required(0, "tipo");
