@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: franquicia-service
+  profiles:
+    default: local
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+
+app:
+  dynamodb:
+    table-name: franquicia-service-products
+    region: us-east-1
+    endpoint: http://localhost:8000
+    local: true
+
+---
+spring:
+  config:
+    activate:
+      on-profile: aws
+
+app:
+  dynamodb:
+    table-name: franquicia-service-products
+    region: ${AWS_REGION:us-east-1}
+    local: false

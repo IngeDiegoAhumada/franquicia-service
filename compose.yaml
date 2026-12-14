@@ -1,0 +1,10 @@
+services:
+  franquicia-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: franquicia-service:local
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: local
