@@ -4,8 +4,11 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 /**
- * Datos validados para cambiar el nombre de una franquicia.
+ * UpdateFranchiseNameRequest
  *
+ * @author Diego Ahumada
+ *
+ * Datos validados para cambiar el nombre de una franquicia.
  * @param name nuevo nombre, obligatorio y de hasta 120 caracteres
  */
 public record UpdateFranchiseNameRequest(

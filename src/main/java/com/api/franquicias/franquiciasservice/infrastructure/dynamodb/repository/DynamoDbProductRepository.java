@@ -15,7 +15,13 @@ import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
 import software.amazon.awssdk.enhanced.dynamodb.model.Page;
 import software.amazon.awssdk.enhanced.dynamodb.model.QueryConditional;
 
-/** Implementa el acceso reactivo a productos almacenados en DynamoDB. */
+/**
+ * DynamoDbProductRepository
+ *
+ * @author Diego Ahumada
+ *
+ * Implementa el acceso reactivo a productos almacenados en DynamoDB.
+ */
 @Repository
 public class DynamoDbProductRepository implements ProductRepository {
 

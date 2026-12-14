@@ -4,7 +4,13 @@ import com.api.franquicias.franquiciasservice.domain.Branch;
 import com.api.franquicias.franquiciasservice.infrastructure.dynamodb.model.BranchItem;
 import org.springframework.stereotype.Component;
 
-/** Convierte sucursales entre el modelo de dominio y el esquema DynamoDB. */
+/**
+ * BranchMapper
+ *
+ * @author Diego Ahumada
+ *
+ * Convierte sucursales entre el modelo de dominio y el esquema DynamoDB.
+ */
 @Component
 public class BranchMapper {
 

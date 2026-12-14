@@ -4,7 +4,13 @@ import com.api.franquicias.franquiciasservice.domain.Product;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/** Contrato de persistencia reactiva para productos. */
+/**
+ * ProductRepository
+ *
+ * @author Diego Ahumada
+ *
+ * Contrato de persistencia reactiva para productos.
+ */
 public interface ProductRepository {
 
     /**

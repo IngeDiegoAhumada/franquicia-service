@@ -18,7 +18,13 @@ import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/** Expone las operaciones HTTP para administrar sucursales de una franquicia. */
+/**
+ * BranchController
+ *
+ * @author Diego Ahumada
+ *
+ * Expone las operaciones HTTP para administrar sucursales de una franquicia.
+ */
 @RestController
 @RequestMapping("/api/v1/franchises/{franchiseId}/branches")
 @Tag(name = "Sucursales", description = "Operaciones de sucursales asociadas a una franquicia.")

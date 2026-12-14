@@ -5,7 +5,13 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/** Representa una sucursal perteneciente a una franquicia. */
+/**
+ * Branch
+ *
+ * @author Diego Ahumada
+ *
+ * Representa una sucursal perteneciente a una franquicia.
+ */
 @Data
 @Builder
 @NoArgsConstructor

@@ -16,7 +16,13 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/** Prueba la generación de identificadores y delegación del servicio de franquicias. */
+/**
+ * FranchiseServiceTest
+ *
+ * @author Diego Ahumada
+ *
+ * Prueba la generación de identificadores y delegación del servicio de franquicias.
+ */
 @ExtendWith(MockitoExtension.class)
 class FranchiseServiceTest {
 

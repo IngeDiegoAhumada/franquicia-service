@@ -3,7 +3,13 @@ package com.api.franquicias.franquiciasservice.repository;
 import com.api.franquicias.franquiciasservice.domain.Franchise;
 import reactor.core.publisher.Mono;
 
-/** Contrato de persistencia reactiva para las franquicias. */
+/**
+ * FranchiseRepository
+ *
+ * @author Diego Ahumada
+ *
+ * Contrato de persistencia reactiva para las franquicias.
+ */
 public interface FranchiseRepository {
 
     /**

@@ -9,8 +9,11 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 
 /**
- * Datos validados para registrar un producto en una sucursal.
+ * CreateProductRequest
  *
+ * @author Diego Ahumada
+ *
+ * Datos validados para registrar un producto en una sucursal.
  * @param franchiseId identificador de la franquicia propietaria
  * @param branchId identificador de la sucursal a la que pertenece el producto
  * @param name nombre del producto, obligatorio y de hasta 120 caracteres

@@ -12,7 +12,13 @@ import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedAsyncClient;
 import software.amazon.awssdk.enhanced.dynamodb.Key;
 import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
 
-/** Implementa el acceso reactivo a franquicias almacenadas en DynamoDB. */
+/**
+ * DynamoDbFranchiseRepository
+ *
+ * @author Diego Ahumada
+ *
+ * Implementa el acceso reactivo a franquicias almacenadas en DynamoDB.
+ */
 @Repository
 public class DynamoDbFranchiseRepository implements FranchiseRepository {
 

@@ -6,7 +6,13 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.net.URI;
 
-/** Propiedades de conexión y comportamiento de DynamoDB configuradas para la aplicación. */
+/**
+ * DynamoDbProperties
+ *
+ * @author Diego Ahumada
+ *
+ * Propiedades de conexión y comportamiento de DynamoDB configuradas para la aplicación.
+ */
 @Getter
 @Setter
 @ConfigurationProperties(prefix = "app.dynamodb")

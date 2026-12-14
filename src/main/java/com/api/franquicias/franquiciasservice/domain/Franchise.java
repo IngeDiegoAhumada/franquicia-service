@@ -5,7 +5,13 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/** Representa una franquicia administrada por el servicio. */
+/**
+ * Franchise
+ *
+ * @author Diego Ahumada
+ *
+ * Representa una franquicia administrada por el servicio.
+ */
 @Data
 @Builder
 @NoArgsConstructor

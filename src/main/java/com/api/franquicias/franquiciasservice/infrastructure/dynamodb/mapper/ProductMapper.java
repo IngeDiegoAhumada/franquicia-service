@@ -4,7 +4,13 @@ import com.api.franquicias.franquiciasservice.domain.Product;
 import com.api.franquicias.franquiciasservice.infrastructure.dynamodb.model.ProductItem;
 import org.springframework.stereotype.Component;
 
-/** Convierte productos entre el modelo de dominio y el esquema DynamoDB. */
+/**
+ * ProductMapper
+ *
+ * @author Diego Ahumada
+ *
+ * Convierte productos entre el modelo de dominio y el esquema DynamoDB.
+ */
 @Component
 public class ProductMapper {
 

@@ -14,7 +14,13 @@ import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Comprueba que el perfil local carga las entidades declaradas en el CSV de semilla. */
+/**
+ * DynamoDbLocalDataInitializerTest
+ *
+ * @author Diego Ahumada
+ *
+ * Comprueba que el perfil local carga las entidades declaradas en el CSV de semilla.
+ */
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.NONE,
         properties = "app.dynamodb.endpoint=http://localhost:18001")

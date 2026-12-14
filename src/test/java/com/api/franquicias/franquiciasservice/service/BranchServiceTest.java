@@ -18,7 +18,13 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/** Prueba la coordinación del servicio de sucursales con repositorio y franquicias. */
+/**
+ * BranchServiceTest
+ *
+ * @author Diego Ahumada
+ *
+ * Prueba la coordinación del servicio de sucursales con repositorio y franquicias.
+ */
 @ExtendWith(MockitoExtension.class)
 class BranchServiceTest {
 

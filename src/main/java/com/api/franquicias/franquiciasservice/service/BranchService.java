@@ -8,7 +8,13 @@ import reactor.core.publisher.Mono;
 
 import java.util.UUID;
 
-/** Coordina las operaciones de negocio relacionadas con sucursales. */
+/**
+ * BranchService
+ *
+ * @author Diego Ahumada
+ *
+ * Coordina las operaciones de negocio relacionadas con sucursales.
+ */
 @Service
 public class BranchService {
 

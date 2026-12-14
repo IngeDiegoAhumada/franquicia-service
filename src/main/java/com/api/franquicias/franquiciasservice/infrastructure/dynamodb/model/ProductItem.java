@@ -11,7 +11,13 @@ import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbSortK
 
 import java.math.BigDecimal;
 
-/** Bean que representa un producto y sus claves de acceso en DynamoDB. */
+/**
+ * ProductItem
+ *
+ * @author Diego Ahumada
+ *
+ * Bean que representa un producto y sus claves de acceso en DynamoDB.
+ */
 @Data
 @NoArgsConstructor
 @DynamoDbBean

@@ -4,7 +4,13 @@ import com.api.franquicias.franquiciasservice.domain.Franchise;
 import com.api.franquicias.franquiciasservice.infrastructure.dynamodb.model.FranchiseItem;
 import org.springframework.stereotype.Component;
 
-/** Convierte franquicias entre el modelo de dominio y el esquema DynamoDB. */
+/**
+ * FranchiseMapper
+ *
+ * @author Diego Ahumada
+ *
+ * Convierte franquicias entre el modelo de dominio y el esquema DynamoDB.
+ */
 @Component
 public class FranchiseMapper {
 

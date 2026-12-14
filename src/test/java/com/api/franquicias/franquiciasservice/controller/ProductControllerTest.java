@@ -12,7 +12,13 @@ import reactor.core.publisher.Mono;
 
 import static org.mockito.Mockito.when;
 
-/** Verifica las respuestas HTTP del controlador de productos en un contexto WebFlux. */
+/**
+ * ProductControllerTest
+ *
+ * @author Diego Ahumada
+ *
+ * Verifica las respuestas HTTP del controlador de productos en un contexto WebFlux.
+ */
 @WebFluxTest(ProductController.class)
 class ProductControllerTest {
 

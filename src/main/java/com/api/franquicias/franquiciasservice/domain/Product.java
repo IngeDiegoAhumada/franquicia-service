@@ -7,7 +7,13 @@ import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 
-/** Representa un producto y sus datos de inventario y precio. */
+/**
+ * Product
+ *
+ * @author Diego Ahumada
+ *
+ * Representa un producto y sus datos de inventario y precio.
+ */
 @Data
 @Builder
 @NoArgsConstructor

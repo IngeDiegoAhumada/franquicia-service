@@ -4,7 +4,13 @@ import com.api.franquicias.franquiciasservice.domain.Branch;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/** Contrato de persistencia reactiva para las sucursales. */
+/**
+ * BranchRepository
+ *
+ * @author Diego Ahumada
+ *
+ * Contrato de persistencia reactiva para las sucursales.
+ */
 public interface BranchRepository {
 
     /**

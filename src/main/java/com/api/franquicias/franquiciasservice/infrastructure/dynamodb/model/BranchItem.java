@@ -7,7 +7,13 @@ import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbBean;
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbPartitionKey;
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbSortKey;
 
-/** Bean que representa una sucursal y sus claves en la tabla de DynamoDB. */
+/**
+ * BranchItem
+ *
+ * @author Diego Ahumada
+ *
+ * Bean que representa una sucursal y sus claves en la tabla de DynamoDB.
+ */
 @Data
 @NoArgsConstructor
 @DynamoDbBean

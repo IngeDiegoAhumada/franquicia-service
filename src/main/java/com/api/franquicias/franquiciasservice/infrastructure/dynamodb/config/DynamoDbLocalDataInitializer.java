@@ -30,7 +30,13 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Carga datos de ejemplo desde el CSV al iniciar la aplicación con el perfil local. */
+/**
+ * DynamoDbLocalDataInitializer
+ *
+ * @author Diego Ahumada
+ *
+ * Carga datos de ejemplo desde el CSV al iniciar la aplicación con el perfil local.
+ */
 @Component
 @Profile("local")
 @Order(2)
@@ -290,6 +296,10 @@ public class DynamoDbLocalDataInitializer implements ApplicationRunner {
     }
 
     /**
+     * SeedRow
+     *
+     * @author Diego Ahumada
+     *
      * Fila ya separada del CSV con su ubicación para contextualizar errores.
      *
      * @param values valores de columnas de la fila

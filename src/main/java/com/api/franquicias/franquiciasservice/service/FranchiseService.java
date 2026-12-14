@@ -7,7 +7,13 @@ import reactor.core.publisher.Mono;
 
 import java.util.UUID;
 
-/** Coordina la creación, consulta y modificación de franquicias. */
+/**
+ * FranchiseService
+ *
+ * @author Diego Ahumada
+ *
+ * Coordina la creación, consulta y modificación de franquicias.
+ */
 @Service
 public class FranchiseService {
 

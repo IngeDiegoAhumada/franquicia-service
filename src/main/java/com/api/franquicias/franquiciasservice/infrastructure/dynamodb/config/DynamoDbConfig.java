@@ -11,7 +11,13 @@ import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.dynamodb.DynamoDbAsyncClient;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 
-/** Configura los clientes de DynamoDB y registra sus versiones mejoradas. */
+/**
+ * DynamoDbConfig
+ *
+ * @author Diego Ahumada
+ *
+ * Configura los clientes de DynamoDB y registra sus versiones mejoradas.
+ */
 @Configuration
 @EnableConfigurationProperties(DynamoDbProperties.class)
 public class DynamoDbConfig {

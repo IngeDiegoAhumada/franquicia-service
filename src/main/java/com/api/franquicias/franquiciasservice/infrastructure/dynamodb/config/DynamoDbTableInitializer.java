@@ -16,7 +16,13 @@ import software.amazon.awssdk.services.dynamodb.model.Projection;
 import software.amazon.awssdk.services.dynamodb.model.ProjectionType;
 import software.amazon.awssdk.services.dynamodb.model.ScalarAttributeType;
 
-/** Crea la tabla y el índice secundario requeridos en el perfil local. */
+/**
+ * DynamoDbTableInitializer
+ *
+ * @author Diego Ahumada
+ *
+ * Crea la tabla y el índice secundario requeridos en el perfil local.
+ */
 @Component
 @Profile("local")
 @Order(1)

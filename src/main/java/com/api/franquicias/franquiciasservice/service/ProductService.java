@@ -8,7 +8,13 @@ import reactor.core.publisher.Mono;
 
 import java.util.UUID;
 
-/** Coordina las operaciones de negocio del catálogo e inventario de productos. */
+/**
+ * ProductService
+ *
+ * @author Diego Ahumada
+ *
+ * Coordina las operaciones de negocio del catálogo e inventario de productos.
+ */
 @Service
 public class ProductService {
 

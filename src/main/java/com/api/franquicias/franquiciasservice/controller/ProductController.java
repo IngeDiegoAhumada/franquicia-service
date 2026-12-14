@@ -15,7 +15,13 @@ import reactor.core.publisher.Mono;
 
 import java.net.URI;
 
-/** Expone las operaciones HTTP de consulta y administración de productos. */
+/**
+ * ProductController
+ *
+ * @author Diego Ahumada
+ *
+ * Expone las operaciones HTTP de consulta y administración de productos.
+ */
 @RestController
 @RequestMapping("/api/v1")
 @Tag(name = "Productos", description = "Operaciones de consulta y administración de productos.")

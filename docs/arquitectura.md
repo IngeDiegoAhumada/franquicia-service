@@ -18,6 +18,37 @@ Spring WebFlux.
 | `PATCH` para cambiar nombres | Expresar que se actualiza un atributo y conservar el resto del recurso. |
 | Terraform y CloudFormation | Ofrecer dos opciones equivalentes para aprovisionar la tabla en AWS; se debe usar solo una por entorno. |
 
+## Por qué se construyó un único servicio
+
+Franquicia, sucursal y producto pertenecen al mismo contexto de negocio: forman una
+jerarquía y las operaciones de productos necesitan comprobar su relación con una
+sucursal y una franquicia. Para el alcance actual se eligió un único servicio
+desplegable, `franquicia-service`, en lugar de desplegar un servicio independiente
+por entidad.
+
+| Criterio | Razón para mantener un servicio en esta etapa |
+|---|---|
+| Cohesión del dominio | Las entidades y sus casos de uso forman parte de la misma capacidad de administración, no de dominios autónomos con ciclos de negocio distintos. |
+| Reglas entre entidades | Al crear un producto se valida la existencia de su sucursal y franquicia. Resolverlo dentro del mismo servicio evita llamadas de red y fallos distribuidos para una regla local. |
+| Persistencia | Las entidades comparten una tabla DynamoDB y claves que permiten consultas por franquicia y sucursal. Separarlas por entidad obligaría a decidir propiedad de datos y coordinación entre servicios sin que el alcance actual lo requiera. |
+| Complejidad operativa | Un solo artefacto reduce despliegues, pipelines, configuración, permisos, monitoreo, contratos versionados y costos de infraestructura que habría que mantener para varios procesos. |
+| Tamaño y escala conocidos | No se han establecido cargas, equipos ni requisitos de disponibilidad independientes que justifiquen escalar cada entidad por separado. |
+| Desarrollo local | Una sola aplicación puede iniciar DynamoDB Local, crear la tabla y cargar los datos CSV de forma reproducible. |
+
+La decisión no supone que un único servicio sea la mejor opción para cualquier etapa
+futura. Las capas, los paquetes y los puertos de repositorio mantienen separadas las
+responsabilidades dentro del código, pero no hacen que cada entidad sea ya un
+microservicio independiente.
+
+Se debería reconsiderar la separación si aparecen razones verificables como equipos y
+responsabilidades de negocio independientes, necesidades de escalado o disponibilidad
+muy diferentes, límites de seguridad propios o ciclos de despliegue que deban avanzar
+sin coordinación. Antes de dividirlo habría que definir APIs o eventos entre servicios,
+propiedad de datos, consistencia distribuida, tolerancia a fallos, observabilidad,
+versionado y costos. La frontera debe seguir capacidades de negocio estables; crear un
+servicio por cada entidad solo por existir como modelo aumentaría la complejidad sin
+aportar necesariamente autonomía.
+
 ## Capas y responsabilidades
 
 | Capa / paquete | Responsabilidad |

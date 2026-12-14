@@ -17,7 +17,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 
-/** Expone los endpoints HTTP de administración de franquicias. */
+/**
+ * FranchiseController
+ *
+ * @author Diego Ahumada
+ *
+ * Expone los endpoints HTTP de administración de franquicias.
+ */
 @RestController
 @RequestMapping("/api/v1/franchises")
 @Tag(name = "Franquicias", description = "Operaciones de administración de franquicias.")

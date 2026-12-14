@@ -6,7 +6,13 @@ import org.springframework.context.annotation.Profile;
 import software.amazon.dynamodb.services.local.main.ServerRunner;
 import software.amazon.dynamodb.services.local.server.DynamoDBProxyServer;
 
-/** Configura el servidor embebido de DynamoDB cuando se activa el perfil local. */
+/**
+ * DynamoDbLocalServerConfig
+ *
+ * @author Diego Ahumada
+ *
+ * Configura el servidor embebido de DynamoDB cuando se activa el perfil local.
+ */
 @Configuration
 @Profile("local")
 public class DynamoDbLocalServerConfig {

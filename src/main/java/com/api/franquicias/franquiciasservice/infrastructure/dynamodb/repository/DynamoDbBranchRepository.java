@@ -14,7 +14,13 @@ import software.amazon.awssdk.enhanced.dynamodb.Key;
 import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
 import software.amazon.awssdk.enhanced.dynamodb.model.QueryConditional;
 
-/** Implementa el acceso reactivo a sucursales almacenadas en DynamoDB. */
+/**
+ * DynamoDbBranchRepository
+ *
+ * @author Diego Ahumada
+ *
+ * Implementa el acceso reactivo a sucursales almacenadas en DynamoDB.
+ */
 @Repository
 public class DynamoDbBranchRepository implements BranchRepository {
 

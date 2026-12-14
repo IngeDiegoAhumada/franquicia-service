@@ -7,7 +7,13 @@ import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbBean;
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbPartitionKey;
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbSortKey;
 
-/** Bean que representa una franquicia y sus claves en la tabla de DynamoDB. */
+/**
+ * FranchiseItem
+ *
+ * @author Diego Ahumada
+ *
+ * Bean que representa una franquicia y sus claves en la tabla de DynamoDB.
+ */
 @Data
 @NoArgsConstructor
 @DynamoDbBean

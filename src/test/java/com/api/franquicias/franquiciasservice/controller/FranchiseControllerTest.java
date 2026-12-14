@@ -12,7 +12,13 @@ import reactor.core.publisher.Mono;
 
 import static org.mockito.Mockito.when;
 
-/** Verifica las respuestas HTTP del controlador de franquicias en un contexto WebFlux. */
+/**
+ * FranchiseControllerTest
+ *
+ * @author Diego Ahumada
+ *
+ * Verifica las respuestas HTTP del controlador de franquicias en un contexto WebFlux.
+ */
 @WebFluxTest(FranchiseController.class)
 class FranchiseControllerTest {
 

@@ -5,7 +5,13 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.info.Info;
 
-/** Punto de entrada de la aplicación de gestión de franquicias. */
+/**
+ * FranquiciaServiceApplication
+ *
+ * @author Diego Ahumada
+ *
+ * Punto de entrada de la aplicación de gestión de franquicias.
+ */
 @SpringBootApplication
 @OpenAPIDefinition(info = @Info(
 		title = "API de Franquicias",

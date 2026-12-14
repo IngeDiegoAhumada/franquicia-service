@@ -20,7 +20,13 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/** Prueba la validación de sucursal y conservación de datos en el servicio de productos. */
+/**
+ * ProductServiceTest
+ *
+ * @author Diego Ahumada
+ *
+ * Prueba la validación de sucursal y conservación de datos en el servicio de productos.
+ */
 @ExtendWith(MockitoExtension.class)
 class ProductServiceTest {
 
