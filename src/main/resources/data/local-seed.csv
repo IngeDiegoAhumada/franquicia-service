@@ -1,0 +1,12 @@
+tipo,id,franchiseId,branchId,name,description,stock,price,status
+franquicia,franquicia-cafeteria-centro,,,Cafeterías El Buen Café,,,,
+franquicia,franquicia-mercado-verde,,,Mercado Verde,,,,
+sucursal,sucursal-centro,franquicia-cafeteria-centro,,Sucursal Centro,,,,
+sucursal,sucursal-norte,franquicia-cafeteria-centro,,Sucursal Norte,,,,
+sucursal,sucursal-sur,franquicia-mercado-verde,,Sucursal Sur,,,,
+producto,cafe-molido,franquicia-cafeteria-centro,sucursal-centro,Café molido,Café colombiano de origen paquete de 500 g,35,18900,ACTIVE
+producto,pan-artesanal,franquicia-cafeteria-centro,sucursal-centro,Pan artesanal,Pan de masa madre horneado diariamente,18,6500,ACTIVE
+producto,chocolate-mesa,franquicia-cafeteria-centro,sucursal-norte,Chocolate de mesa,Chocolate tradicional en tableta,24,11200,ACTIVE
+producto,leche-entera,franquicia-mercado-verde,sucursal-sur,Leche entera,Leche entera pasteurizada botella de 1 litro,42,4800,ACTIVE
+producto,queso-campesino,franquicia-mercado-verde,sucursal-sur,Queso campesino,Queso fresco elaborado localmente,16,15800,ACTIVE
+producto,arepas-maiz,franquicia-mercado-verde,sucursal-sur,Arepas de maíz,Paquete de cinco arepas de maíz blanco,28,7200,ACTIVE

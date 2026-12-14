@@ -5,6 +5,7 @@ import com.api.franquicias.franquiciasservice.service.ProductService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webflux.test.autoconfigure.WebFluxTest;
+import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import reactor.core.publisher.Mono;
@@ -34,6 +35,7 @@ class ProductControllerTest {
 
         webTestClient.patch()
                 .uri("/api/v1/branches/branch-1/products/product-1")
+                .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue("""
                         {"name":"Nombre nuevo"}
                         """)
@@ -50,6 +52,7 @@ class ProductControllerTest {
 
         webTestClient.patch()
                 .uri("/api/v1/branches/branch-1/products/missing")
+                .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue("""
                         {"name":"Nombre nuevo"}
                         """)

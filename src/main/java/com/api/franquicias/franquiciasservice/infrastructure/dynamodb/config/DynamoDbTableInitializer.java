@@ -3,6 +3,7 @@ package com.api.franquicias.franquiciasservice.infrastructure.dynamodb.config;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Profile;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import software.amazon.awssdk.services.dynamodb.model.AttributeDefinition;
@@ -17,6 +18,7 @@ import software.amazon.awssdk.services.dynamodb.model.ScalarAttributeType;
 
 @Component
 @Profile("local")
+@Order(1)
 public class DynamoDbTableInitializer implements ApplicationRunner {
 
     private final DynamoDbClient dynamoDbClient;
