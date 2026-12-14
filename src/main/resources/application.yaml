@@ -2,9 +2,11 @@ spring:
   application:
     name: franquicia-service
   profiles:
+    # Perfil predeterminado: DynamoDB Local embebida y carga de datos CSV.
     default: local
 
 ---
+# Configuración de desarrollo; DynamoDB Local existe durante la ejecución del proceso.
 spring:
   config:
     activate:
@@ -12,12 +14,14 @@ spring:
 
 app:
   dynamodb:
+    # Nombre de tabla utilizado por los inicializadores y adaptadores locales.
     table-name: franquicia-service-products
     region: us-east-1
     endpoint: http://localhost:8000
     local: true
 
 ---
+# Configuración para conectarse al endpoint regional de DynamoDB en AWS.
 spring:
   config:
     activate:

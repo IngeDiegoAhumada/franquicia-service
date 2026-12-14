@@ -12,15 +12,19 @@ import reactor.core.publisher.Mono;
 
 import static org.mockito.Mockito.when;
 
+/** Verifica las respuestas HTTP del controlador de productos en un contexto WebFlux. */
 @WebFluxTest(ProductController.class)
 class ProductControllerTest {
 
+    /** Cliente HTTP de prueba para invocar endpoints sin levantar un servidor externo. */
     @Autowired
     private WebTestClient webTestClient;
 
+    /** Sustituto del servicio que permite controlar los resultados de cada escenario. */
     @MockitoBean
     private ProductService productService;
 
+    /** Comprueba que una actualización exitosa devuelve el producto con el nuevo nombre. */
     @Test
     void updateNameReturnsUpdatedProduct() {
         Product updated = Product.builder()
@@ -45,6 +49,7 @@ class ProductControllerTest {
                 .jsonPath("$.name").isEqualTo("Nombre nuevo");
     }
 
+    /** Comprueba que el controlador responde 404 cuando el producto no existe. */
     @Test
     void updateNameReturnsNotFoundWhenProductDoesNotExist() {
         when(productService.updateName("branch-1", "missing", "Nombre nuevo"))

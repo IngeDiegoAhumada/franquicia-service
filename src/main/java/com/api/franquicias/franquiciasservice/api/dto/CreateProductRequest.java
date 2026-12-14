@@ -8,6 +8,16 @@ import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
+/**
+ * Datos validados para registrar un producto en una sucursal.
+ *
+ * @param franchiseId identificador de la franquicia propietaria
+ * @param branchId identificador de la sucursal a la que pertenece el producto
+ * @param name nombre del producto, obligatorio y de hasta 120 caracteres
+ * @param description descripción opcional de hasta 500 caracteres
+ * @param stock existencias iniciales, valor obligatorio igual o mayor que cero
+ * @param price precio obligatorio, estrictamente positivo
+ */
 public record CreateProductRequest(
         @NotBlank String franchiseId,
         @NotBlank String branchId,

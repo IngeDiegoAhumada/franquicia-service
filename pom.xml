@@ -27,12 +27,14 @@
 		<url/>
 	</scm>
 	<properties>
+		<!-- Versiones comunes del compilador y del AWS SDK utilizadas por el servicio. -->
 		<java.version>17</java.version>
 		<aws-sdk.version>2.55.15</aws-sdk.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
+			<!-- Evita mezclar versiones incompatibles entre módulos del AWS SDK. -->
 			<dependency>
 				<groupId>software.amazon.awssdk</groupId>
 				<artifactId>bom</artifactId>
@@ -82,12 +84,32 @@
 		</dependency>
 		<dependency>
 			<groupId>org.springdoc</groupId>
-			<artifactId>springdoc-openapi-ui</artifactId>
-			<version>1.8.0</version>
+			<artifactId>springdoc-openapi-starter-webflux-ui</artifactId>
+			<version>3.3.0</version>
 		</dependency>
 	</dependencies>
 	<build>
 		<plugins>
+			<!-- Instrumenta las pruebas y genera reportes HTML/XML de cobertura. -->
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>0.8.16</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>reporte-cobertura</id>
+						<phase>test</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>

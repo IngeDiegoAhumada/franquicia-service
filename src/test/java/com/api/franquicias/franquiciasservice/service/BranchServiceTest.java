@@ -18,18 +18,23 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+/** Prueba la coordinación del servicio de sucursales con repositorio y franquicias. */
 @ExtendWith(MockitoExtension.class)
 class BranchServiceTest {
 
+    /** Repositorio simulado para observar si se persiste la sucursal. */
     @Mock
     private BranchRepository branchRepository;
 
+    /** Servicio simulado que determina si existe la franquicia propietaria. */
     @Mock
     private FranchiseService franchiseService;
 
+    /** Servicio bajo prueba con sus dependencias simuladas. */
     @InjectMocks
     private BranchService branchService;
 
+    /** Verifica que una sucursal se guarde y quede vinculada a la franquicia existente. */
     @Test
     void createSavesBranchWhenFranchiseExists() {
         when(franchiseService.findById("franchise-1"))
@@ -51,6 +56,7 @@ class BranchServiceTest {
         verify(branchRepository).save(any(Branch.class));
     }
 
+    /** Verifica que no se intente guardar una sucursal si falta su franquicia. */
     @Test
     void createDoesNotSaveBranchWhenFranchiseDoesNotExist() {
         when(franchiseService.findById("missing-franchise"))

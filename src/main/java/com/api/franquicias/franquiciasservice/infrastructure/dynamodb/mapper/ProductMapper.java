@@ -4,9 +4,17 @@ import com.api.franquicias.franquiciasservice.domain.Product;
 import com.api.franquicias.franquiciasservice.infrastructure.dynamodb.model.ProductItem;
 import org.springframework.stereotype.Component;
 
+/** Convierte productos entre el modelo de dominio y el esquema DynamoDB. */
 @Component
 public class ProductMapper {
 
+    /**
+     * Convierte un producto a su representación persistible y genera sus claves
+     * para la consulta por sucursal y por franquicia.
+     *
+     * @param product producto del dominio
+     * @return elemento con claves e información listos para DynamoDB
+     */
     public ProductItem toItem(Product product) {
         ProductItem item = new ProductItem();
         item.setPk("BRANCH#" + product.getBranchId());
@@ -24,6 +32,12 @@ public class ProductMapper {
         return item;
     }
 
+    /**
+     * Reconstruye un producto del dominio a partir de un elemento almacenado.
+     *
+     * @param item elemento leído de DynamoDB
+     * @return producto del dominio
+     */
     public Product toDomain(ProductItem item) {
         return Product.builder()
                 .id(item.getId())

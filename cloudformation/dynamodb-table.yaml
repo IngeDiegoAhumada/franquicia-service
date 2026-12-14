@@ -1,4 +1,5 @@
 AWSTemplateFormatVersion: "2010-09-09"
+# Esta plantilla aprovisiona persistencia; el cómputo de la API se despliega aparte.
 Description: DynamoDB table for franquicia-service
 
 Parameters:
@@ -8,6 +9,7 @@ Parameters:
     Description: DynamoDB table name used by franquicia-service
 
 Resources:
+  # Tabla bajo demanda con un índice global para consultar productos por franquicia.
   ProductsTable:
     Type: AWS::DynamoDB::Table
     Properties:

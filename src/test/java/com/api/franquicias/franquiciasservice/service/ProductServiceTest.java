@@ -20,18 +20,23 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+/** Prueba la validación de sucursal y conservación de datos en el servicio de productos. */
 @ExtendWith(MockitoExtension.class)
 class ProductServiceTest {
 
+    /** Repositorio simulado para observar las operaciones de almacenamiento de productos. */
     @Mock
     private ProductRepository productRepository;
 
+    /** Servicio simulado que determina si existe la sucursal del producto. */
     @Mock
     private BranchService branchService;
 
+    /** Servicio bajo prueba con las dependencias simuladas. */
     @InjectMocks
     private ProductService productService;
 
+    /** Verifica que se asigne un identificador y se guarde un producto con sucursal válida. */
     @Test
     void createGeneratesIdAndSavesProductWhenBranchExists() {
         when(branchService.findById("franchise-1", "branch-1"))
@@ -61,6 +66,7 @@ class ProductServiceTest {
         verify(productRepository).save(any(Product.class));
     }
 
+    /** Verifica que no se guarde el producto cuando la sucursal no existe. */
     @Test
     void createDoesNotSaveProductWhenBranchDoesNotExist() {
         when(branchService.findById("franchise-1", "branch-1"))
@@ -76,6 +82,7 @@ class ProductServiceTest {
         verify(productRepository, never()).save(any(Product.class));
     }
 
+    /** Verifica que renombrar un producto conserva sus demás atributos de dominio. */
     @Test
     void updateNamePreservesOtherProductFields() {
         Product existing = Product.builder()

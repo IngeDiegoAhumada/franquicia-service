@@ -4,9 +4,16 @@ import com.api.franquicias.franquiciasservice.domain.Franchise;
 import com.api.franquicias.franquiciasservice.infrastructure.dynamodb.model.FranchiseItem;
 import org.springframework.stereotype.Component;
 
+/** Convierte franquicias entre el modelo de dominio y el esquema DynamoDB. */
 @Component
 public class FranchiseMapper {
 
+    /**
+     * Convierte una franquicia a su representación persistible y compone sus claves.
+     *
+     * @param franchise franquicia del dominio
+     * @return elemento con claves y atributos listos para DynamoDB
+     */
     public FranchiseItem toItem(Franchise franchise) {
         FranchiseItem item = new FranchiseItem();
         item.setPk("FRANCHISE#" + franchise.getId());
@@ -16,6 +23,12 @@ public class FranchiseMapper {
         return item;
     }
 
+    /**
+     * Reconstruye una franquicia del dominio a partir de un elemento almacenado.
+     *
+     * @param item elemento leído de DynamoDB
+     * @return franquicia del dominio
+     */
     public Franchise toDomain(FranchiseItem item) {
         return Franchise.builder()
                 .id(item.getId())

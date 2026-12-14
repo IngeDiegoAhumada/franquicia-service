@@ -16,14 +16,23 @@ import software.amazon.awssdk.services.dynamodb.model.Projection;
 import software.amazon.awssdk.services.dynamodb.model.ProjectionType;
 import software.amazon.awssdk.services.dynamodb.model.ScalarAttributeType;
 
+/** Crea la tabla y el índice secundario requeridos en el perfil local. */
 @Component
 @Profile("local")
 @Order(1)
 public class DynamoDbTableInitializer implements ApplicationRunner {
 
+    /** Cliente de bajo nivel usado para inspeccionar y crear tablas. */
     private final DynamoDbClient dynamoDbClient;
+    /** Configuración que indica el nombre de la tabla por inicializar. */
     private final DynamoDbProperties properties;
 
+    /**
+     * Crea el inicializador con el cliente y las propiedades de DynamoDB.
+     *
+     * @param dynamoDbClient cliente de DynamoDB
+     * @param properties configuración de la tabla
+     */
     public DynamoDbTableInitializer(
             DynamoDbClient dynamoDbClient,
             DynamoDbProperties properties) {
@@ -31,6 +40,11 @@ public class DynamoDbTableInitializer implements ApplicationRunner {
         this.properties = properties;
     }
 
+    /**
+     * Crea la tabla solo si aún no está registrada en el servidor.
+     *
+     * @param args argumentos de inicio de la aplicación (no se utilizan)
+     */
     @Override
     public void run(ApplicationArguments args) {
         String tableName = properties.getTableName();
@@ -62,6 +76,12 @@ public class DynamoDbTableInitializer implements ApplicationRunner {
                 .build());
     }
 
+    /**
+     * Construye la definición de un atributo escalar de tipo cadena.
+     *
+     * @param name nombre del atributo
+     * @return definición de atributo compatible con el esquema de tabla
+     */
     private static AttributeDefinition attribute(String name) {
         return AttributeDefinition.builder()
                 .attributeName(name)
@@ -69,6 +89,13 @@ public class DynamoDbTableInitializer implements ApplicationRunner {
                 .build();
     }
 
+    /**
+     * Construye una clave de partición o de ordenamiento para el esquema.
+     *
+     * @param name nombre del atributo que forma la clave
+     * @param type tipo de clave, hash o rango
+     * @return elemento de esquema de clave
+     */
     private static KeySchemaElement key(String name, KeyType type) {
         return KeySchemaElement.builder()
                 .attributeName(name)

@@ -30,25 +30,43 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Carga datos de ejemplo desde el CSV al iniciar la aplicación con el perfil local. */
 @Component
 @Profile("local")
 @Order(2)
 public class DynamoDbLocalDataInitializer implements ApplicationRunner {
 
+    /** Logger para informar la carga de datos locales. */
     private static final Logger LOGGER =
             LoggerFactory.getLogger(DynamoDbLocalDataInitializer.class);
 
+    /** Encabezados y orden de columnas esperados en el archivo de semilla. */
     private static final List<String> EXPECTED_HEADERS = List.of(
             "tipo", "id", "franchiseId", "branchId", "name",
             "description", "stock", "price", "status");
 
+    /** Tabla tipada para consultar y guardar franquicias iniciales. */
     private final DynamoDbTable<FranchiseItem> franchiseTable;
+    /** Tabla tipada para consultar y guardar sucursales iniciales. */
     private final DynamoDbTable<BranchItem> branchTable;
+    /** Tabla tipada para consultar y guardar productos iniciales. */
     private final DynamoDbTable<ProductItem> productTable;
+    /** Conversor de franquicias para transformar las filas CSV al esquema persistente. */
     private final FranchiseMapper franchiseMapper;
+    /** Conversor de sucursales para transformar las filas CSV al esquema persistente. */
     private final BranchMapper branchMapper;
+    /** Conversor de productos para transformar las filas CSV al esquema persistente. */
     private final ProductMapper productMapper;
 
+    /**
+     * Prepara las tablas tipadas y los conversores usados durante la carga local.
+     *
+     * @param enhancedClient cliente mejorado síncrono de DynamoDB
+     * @param properties propiedades que definen la tabla
+     * @param franchiseMapper conversor de franquicias
+     * @param branchMapper conversor de sucursales
+     * @param productMapper conversor de productos
+     */
     public DynamoDbLocalDataInitializer(
             DynamoDbEnhancedClient enhancedClient,
             DynamoDbProperties properties,
@@ -68,6 +86,12 @@ public class DynamoDbLocalDataInitializer implements ApplicationRunner {
         this.productMapper = productMapper;
     }
 
+    /**
+     * Lee las filas de semilla y crea cada entidad según su tipo.
+     *
+     * @param args argumentos de inicio de la aplicación (no se utilizan)
+     * @throws IOException si no se puede leer el archivo de datos
+     */
     @Override
     public void run(ApplicationArguments args) throws IOException {
         List<SeedRow> rows = readRows();
@@ -86,6 +110,13 @@ public class DynamoDbLocalDataInitializer implements ApplicationRunner {
         LOGGER.info("Datos locales cargados desde data/local-seed.csv");
     }
 
+    /**
+     * Lee, valida y convierte las filas no vacías del CSV de datos locales.
+     *
+     * @return filas de semilla en el orden del archivo
+     * @throws IOException si ocurre un error de lectura
+     * @throws IllegalStateException si el archivo o sus encabezados contienen errores
+     */
     private List<SeedRow> readRows() throws IOException {
         ClassPathResource resource = new ClassPathResource("data/local-seed.csv");
 
@@ -133,6 +164,7 @@ public class DynamoDbLocalDataInitializer implements ApplicationRunner {
         }
     }
 
+    /** Construye y guarda la franquicia representada por la fila indicada si falta. */
     private void seedFranchise(SeedRow row) {
         Franchise franchise = Franchise.builder()
                 .id(row.required(1, "id"))
@@ -147,6 +179,7 @@ public class DynamoDbLocalDataInitializer implements ApplicationRunner {
         seedIfMissing(franchiseTable, key, item);
     }
 
+    /** Construye y guarda la sucursal representada por la fila indicada si falta. */
     private void seedBranch(SeedRow row) {
         Branch branch = Branch.builder()
                 .id(row.required(1, "id"))
@@ -162,6 +195,7 @@ public class DynamoDbLocalDataInitializer implements ApplicationRunner {
         seedIfMissing(branchTable, key, item);
     }
 
+    /** Construye y guarda el producto representado por la fila indicada si falta. */
     private void seedProduct(SeedRow row) {
         Product product = Product.builder()
                 .id(row.required(1, "id"))
@@ -182,12 +216,28 @@ public class DynamoDbLocalDataInitializer implements ApplicationRunner {
         seedIfMissing(productTable, key, item);
     }
 
+    /**
+     * Inserta el elemento solo cuando la clave aún no devuelve un registro existente.
+     *
+     * @param table tabla tipada donde comprobar y guardar el elemento
+     * @param key clave compuesta que identifica al elemento
+     * @param item elemento que se inserta si no existe
+     * @param <T> tipo de elemento de la tabla
+     */
     private <T> void seedIfMissing(DynamoDbTable<T> table, Key key, T item) {
         if (table.getItem(key) == null) {
             table.putItem(item);
         }
     }
 
+    /**
+     * Divide una línea CSV y resuelve comillas y comillas escapadas sin separar
+     * las comas que forman parte de un campo entrecomillado.
+     *
+     * @param line línea de texto CSV
+     * @return valores de las columnas en el orden de entrada
+     * @throws IllegalArgumentException si las comillas o los separadores son inválidos
+     */
     private static List<String> parseCsvLine(String line) {
         List<String> fields = new ArrayList<>();
         StringBuilder field = new StringBuilder();
@@ -239,12 +289,27 @@ public class DynamoDbLocalDataInitializer implements ApplicationRunner {
         return fields;
     }
 
+    /**
+     * Fila ya separada del CSV con su ubicación para contextualizar errores.
+     *
+     * @param values valores de columnas de la fila
+     * @param lineNumber número de línea original, incluyendo el encabezado
+     */
     private record SeedRow(List<String> values, int lineNumber) {
 
+        /** Obtiene el tipo de entidad definido en la primera columna. */
         private String type() {
             return required(0, "tipo");
         }
 
+        /**
+         * Obtiene y valida una columna obligatoria de la fila.
+         *
+         * @param index índice de la columna en la lista de valores
+         * @param column nombre de la columna para informar errores
+         * @return valor sin espacios iniciales ni finales
+         * @throws IllegalArgumentException si el valor está vacío
+         */
         private String required(int index, String column) {
             String value = values.get(index).trim();
             if (value.isEmpty()) {

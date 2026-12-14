@@ -14,12 +14,22 @@ import software.amazon.awssdk.enhanced.dynamodb.Key;
 import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
 import software.amazon.awssdk.enhanced.dynamodb.model.QueryConditional;
 
+/** Implementa el acceso reactivo a sucursales almacenadas en DynamoDB. */
 @Repository
 public class DynamoDbBranchRepository implements BranchRepository {
 
+    /** Tabla tipada que ejecuta consultas asíncronas de sucursales. */
     private final DynamoDbAsyncTable<BranchItem> table;
+    /** Conversor entre los elementos persistidos y las sucursales del dominio. */
     private final BranchMapper mapper;
 
+    /**
+     * Inicializa la tabla tipada y el conversor empleados por el repositorio.
+     *
+     * @param enhancedClient cliente asíncrono mejorado de DynamoDB
+     * @param properties configuración que aporta el nombre de la tabla
+     * @param mapper conversor de sucursales
+     */
     public DynamoDbBranchRepository(
             DynamoDbEnhancedAsyncClient enhancedClient,
             DynamoDbProperties properties,
@@ -30,6 +40,12 @@ public class DynamoDbBranchRepository implements BranchRepository {
         this.mapper = mapper;
     }
 
+    /**
+     * Persiste una sucursal y emite el dominio tras completar la escritura.
+     *
+     * @param branch sucursal por guardar
+     * @return un {@link Mono} diferido que emite la sucursal persistida
+     */
     @Override
     public Mono<Branch> save(Branch branch) {
         BranchItem item = mapper.toItem(branch);
@@ -38,6 +54,13 @@ public class DynamoDbBranchRepository implements BranchRepository {
                 .thenReturn(mapper.toDomain(item)));
     }
 
+    /**
+     * Lee una sucursal mediante su clave compuesta por franquicia y sucursal.
+     *
+     * @param franchiseId identificador de la franquicia
+     * @param branchId identificador de la sucursal
+     * @return un {@link Mono} con la sucursal, o vacío si no existe
+     */
     @Override
     public Mono<Branch> findById(String franchiseId, String branchId) {
         Key key = Key.builder()
@@ -49,6 +72,12 @@ public class DynamoDbBranchRepository implements BranchRepository {
                 .map(mapper::toDomain);
     }
 
+    /**
+     * Consulta las claves de sucursal bajo la partición de una franquicia.
+     *
+     * @param franchiseId identificador de la franquicia
+     * @return un {@link Flux} que emite las sucursales encontradas
+     */
     @Override
     public Flux<Branch> findByFranchiseId(String franchiseId) {
         QueryConditional condition = QueryConditional.sortBeginsWith(Key.builder()
@@ -60,6 +89,14 @@ public class DynamoDbBranchRepository implements BranchRepository {
                 .map(mapper::toDomain);
     }
 
+    /**
+     * Lee la sucursal, cambia su nombre y la persiste de nuevo.
+     *
+     * @param franchiseId identificador de la franquicia
+     * @param branchId identificador de la sucursal
+     * @param name nuevo nombre
+     * @return un {@link Mono} con la sucursal actualizada, o vacío si no existe
+     */
     @Override
     public Mono<Branch> updateName(String franchiseId, String branchId, String name) {
         return findById(franchiseId, branchId)

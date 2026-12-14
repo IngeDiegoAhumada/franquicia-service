@@ -14,18 +14,22 @@ import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Comprueba que el perfil local carga las entidades declaradas en el CSV de semilla. */
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.NONE,
         properties = "app.dynamodb.endpoint=http://localhost:18001")
 @ActiveProfiles("local")
 class DynamoDbLocalDataInitializerTest {
 
+    /** Cliente mejorado usado para leer los registros inicializados en la tabla. */
     @Autowired
     private DynamoDbEnhancedClient enhancedClient;
 
+    /** Propiedades que permiten consultar el nombre de la tabla inicializada. */
     @Autowired
     private DynamoDbProperties properties;
 
+    /** Verifica que la carga CSV cree una franquicia, una sucursal y un producto esperados. */
     @Test
     void loadsFranchiseBranchAndProductFromCsv() {
         FranchiseItem franchise = enhancedClient.table(
