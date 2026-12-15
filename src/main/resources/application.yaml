@@ -11,6 +11,9 @@ spring:
   config:
     activate:
       on-profile: local
+  output:
+    ansi:
+      enabled: ALWAYS
 
 app:
   dynamodb:
