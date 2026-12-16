@@ -7,7 +7,8 @@
 
 ${AnsiColor.GREEN} +----------------------------------------------------------------------------+
 ${AnsiColor.GREEN} |			:: Spring Boot -${spring-boot.formatted-version} ::
-${AnsiColor.GREEN} |			:: Desarrollo ::
-${AnsiColor.GREEN} |			:: Diego Ahumada  ::
-${AnsiColor.GREEN} +----------------------------------------------------------------------------+ ${Ansi.DEFAULT}
+${AnsiColor.GREEN} |			:: Servicio ::             ${spring.application.name:franquicia-service} (v${application.version})
+${AnsiColor.GREEN} |			:: Perfil Activo ::        ${AnsiColor.BRIGHT_YELLOW}${spring.profiles.active:default}${AnsiColor.GREEN}
+${AnsiColor.GREEN} |			:: Desarrollado por ::     Diego Ahumada
+${AnsiColor.GREEN} +---------------------------------------------------------------|-------------+ ${Ansi.DEFAULT}
 ${AnsiColor.DEFAULT}
